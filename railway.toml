@@ -1,0 +1,12 @@
+[build]
+# Railway에서 자동으로 감지하므로 특별한 설정 불필요
+
+[deploy]
+# 시작 명령어
+startCommand = "bin/rails server -b 0.0.0.0 -p $PORT"
+
+# 환경 변수
+[deploy.env]
+RAILS_ENV = "production"
+RAILS_SERVE_STATIC_FILES = "true"
+RAILS_LOG_TO_STDOUT = "true"

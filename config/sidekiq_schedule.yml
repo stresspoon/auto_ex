@@ -1,0 +1,10 @@
+sync_campaigns:
+  cron: "*/1 * * * *" # 매 1분마다
+  class: "CampaignSyncJob"
+  args: # 모든 활성 캠페인에 대해 실행 (동적으로 인자 전달은 어려우므로 Job 내부에서 처리)
+  queue: :default
+
+dispatch_emails:
+  cron: "*/5 * * * *" # 매 5분마다
+  class: "EmailDispatcherJob"
+  queue: :default 

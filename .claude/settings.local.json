@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bin/rails generate:*)",
+      "Bash(bin/rails:*)",
+      "Bash(bundle install:*)",
+      "Bash(rails:*)",
+      "Bash(kill:*)",
+      "Bash(rm:*)",
+      "Bash(pkill:*)",
+      "Bash(gem install:*)",
+      "Bash(bundle update:*)",
+      "Bash(/usr/local/bin/bundle:*)",
+      "Bash(ruby --version)",
+      "WebFetch(domain:threadsight.xyz)",
+      "Bash(ls:*)",
+      "Bash(rbenv versions:*)",
+      "Bash(rbenv install:*)",
+      "Bash(rbenv global:*)",
+      "Bash(rbenv local:*)",
+      "Bash(bundle exec rails console:*)",
+      "Bash(rbenv exec bundle exec rails console:*)",
+      "Bash(rbenv exec bundle exec rails runner:*)",
+      "Bash(rbenv exec bundle exec rails:*)",
+      "Bash(cat:*)",
+      "Bash(rbenv exec bundle:*)",
+      "Bash(bundle exec rails runner:*)",
+      "Bash(/usr/bin/ruby:*)",
+      "Bash(chmod:*)",
+      "Bash(ruby:*)",
+      "Bash(sudo gem install:*)",
+      "Bash(gem env:*)",
+      "Bash(mise which:*)",
+      "Bash(/Users/designers/.local/share/mise/installs/ruby/3.4.5/bin/ruby --version)",
+      "Bash(export:*)",
+      "Bash(cp:*)",
+      "Bash(bundle exec rails:*)"
+    ],
+    "deny": []
+  }
+}

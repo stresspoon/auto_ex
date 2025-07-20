@@ -1,0 +1,174 @@
+# app/views/campaigns/index.html.erb
+
+<div class="campaign-automation-system">
+  <!-- 헤더 -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="logo-section">
+          <div class="logo">🎯</div>
+          <h1>체험단 자동화 시스템</h1>
+        </div>
+      </div>
+      
+      <!-- 통계 섹션 -->
+      <div class="stats-container">
+        <div class="stat-box">
+          <div class="stat-label">오늘 신청자</div>
+          <div class="stat-value"><%= @today_applicants %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">전체 선정률</div>
+          <div class="stat-value"><%= @selection_rate %>%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">활성 캠페인</div>
+          <div class="stat-value"><%= @active_campaigns_count %>개</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨텐츠 -->
+  <main class="main-content">
+    <div class="campaign-grid">
+      <% @campaigns.each do |campaign| %>
+        <div class="campaign-card" data-campaign-id="<%= campaign.id %>">
+          <div class="campaign-header">
+            <span class="campaign-icon">📋</span>
+            <h3 class="campaign-title"><%= campaign.name %></h3>
+          </div>
+          
+          <div class="campaign-stats">
+            <div class="campaign-stat">
+              <div class="campaign-stat-label">신청자</div>
+              <div class="campaign-stat-value"><%= campaign.applicants_count %>명</div>
+            </div>
+            <div class="campaign-stat">
+              <div class="campaign-stat-label">선정률</div>
+              <div class="campaign-stat-value"><%= campaign.selection_rate %>%</div>
+            </div>
+          </div>
+          
+          <div class="campaign-status">
+            <span class="status-indicator <%= 'paused' unless campaign.active? %>"></span>
+            <span class="status-text"><%= campaign.active? ? '진행중' : '일시정지' %></span>
+          </div>
+          
+          <div class="campaign-actions">
+            <%= link_to '수정', edit_campaign_path(campaign), 
+                class: 'btn btn-primary', 
+                data: { turbo_frame: "_top" } %>
+            <%= link_to '통계', campaign_stats_path(campaign), 
+                class: 'btn btn-secondary' %>
+            <% if campaign.active? %>
+              <%= button_to '⏸️ 일시정지', pause_campaign_path(campaign), 
+                  method: :patch,
+                  class: 'btn btn-secondary',
+                  data: { 
+                    turbo_method: :patch,
+                    turbo_confirm: "\"#{campaign.name}\" 캠페인을 일시정지 하시겠습니까?"
+                  } %>
+            <% else %>
+              <%= button_to '▶️ 재개', resume_campaign_path(campaign), 
+                  method: :patch,
+                  class: 'btn btn-secondary',
+                  data: { 
+                    turbo_method: :patch,
+                    turbo_confirm: "\"#{campaign.name}\" 캠페인을 재개하시겠습니까?"
+                  } %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </main>
+
+  <!-- FAB 버튼 -->
+  <%= link_to new_campaign_path, class: 'fab' do %>
+    +
+  <% end %>
+</div>
+
+# app/views/campaigns/_form.html.erb
+
+<%= form_with(model: campaign, local: false) do |form| %>
+  <% if campaign.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(campaign.errors.count, "error") %> prohibited this campaign from being saved:</h4>
+      <ul>
+        <% campaign.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "캠페인명" %>
+    <%= form.text_field :name, class: 'form-control', required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :google_sheet_url, "구글 시트 URL" %>
+    <%= form.text_field :google_sheet_url, class: 'form-control', required: true %>
+  </div>
+
+  <div class="form-group">
+    <label>SNS 검증 기준</label>
+    <div class="form-check">
+      <%= form.check_box :check_naver_blog, class: 'form-check-input' %>
+      <%= form.label :check_naver_blog, "네이버 블로그 (방문자 300명 이상)", class: 'form-check-label' %>
+    </div>
+    <div class="form-check">
+      <%= form.check_box :check_instagram, class: 'form-check-input' %>
+      <%= form.label :check_instagram, "인스타그램 (인게이지먼트 5% 이상)", class: 'form-check-label' %>
+    </div>
+    <div class="form-check">
+      <%= form.check_box :check_threads, class: 'form-check-input' %>
+      <%= form.label :check_threads, "스레드 (팔로워 500명 이상)", class: 'form-check-label' %>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :selection_email_template, "선정 이메일 템플릿" %>
+    <%= form.text_area :selection_email_template, class: 'form-control', rows: 8 %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :rejection_email_template, "탈락 이메일 템플릿" %>
+    <%= form.text_area :rejection_email_template, class: 'form-control', rows: 8 %>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit campaign.persisted? ? '캠페인 수정' : '캠페인 생성', 
+        class: 'btn btn-primary' %>
+    <%= link_to '취소', campaigns_path, class: 'btn btn-secondary' %>
+  </div>
+<% end %>
+
+# app/views/layouts/application.html.erb
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "체험단 자동화 시스템" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+
+  <body>
+    <% if notice.present? %>
+      <div class="alert alert-success"><%= notice %></div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="alert alert-danger"><%= alert %></div>
+    <% end %>
+    
+    <%= yield %>
+  </body>
+</html>

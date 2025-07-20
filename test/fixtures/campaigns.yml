@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  sheet_url: MyString
+  sheet_id: MyString
+  naver_blog_check: false
+  instagram_check: false
+  threads_check: false
+  recent_post_check: false
+  selected_email_subject: MyString
+  selected_email_body: MyText
+  rejected_email_subject: MyString
+  rejected_email_body: MyText
+  active: false
+
+two:
+  name: MyString
+  sheet_url: MyString
+  sheet_id: MyString
+  naver_blog_check: false
+  instagram_check: false
+  threads_check: false
+  recent_post_check: false
+  selected_email_subject: MyString
+  selected_email_body: MyText
+  rejected_email_subject: MyString
+  rejected_email_body: MyText
+  active: false

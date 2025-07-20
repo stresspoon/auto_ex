@@ -1,0 +1,47 @@
+# Sidekiq configuration file
+
+# Configure Redis connection
+:concurrency: 5
+:timeout: 8
+
+# Sidekiq will run these queues in order of definition
+:queues:
+  - critical
+  - default
+  - low
+  - mailers
+
+# Retry configuration
+:max_retries: 10
+
+# Configure Sidekiq for different environments
+development:
+  :concurrency: 5
+
+staging:
+  :concurrency: 10
+
+production:
+  :concurrency: 20
+  
+# Dead job retention (90 days by default)
+:dead_timeout_in_seconds: 7_776_000
+
+# Configure logging
+:verbose: true
+
+# Schedule configuration (using sidekiq-cron)
+:schedule:
+  # Check for new applicants every minute
+  applicant_checker:
+    cron: "* * * * *"
+    class: "ApplicantCheckerJob"
+    queue: critical
+    description: "Check Google Sheets for new applicants"
+    
+  # Send emails for 3-day old applicants every hour
+  email_sender:
+    cron: "0 * * * *"
+    class: "EmailSenderJob"
+    queue: mailers
+    description: "Send emails to applicants after 3 days"

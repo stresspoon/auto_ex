@@ -1,0 +1,78 @@
+<%= form_with(model: campaign, local: true) do |form| %>
+  <% if campaign.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(campaign.errors.count, "error") %> prohibited this campaign from being saved:</h4>
+      <ul>
+        <% campaign.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name, "캠페인명" %>
+    <%= form.text_field :name, class: 'form-control', required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :sheet_url, "구글 시트 URL" %>
+    <%= form.url_field :sheet_url, class: 'form-control', required: true, placeholder: "https://docs.google.com/spreadsheets/d/..." %>
+    <small class="form-text text-muted">"공유" 버튼을 눌러 "링크가 있는 모든 사용자가 볼 수 있도록" 설정해주세요.</small>
+  </div>
+
+  <%# --- SNS 자동 검증 기능 (API 준비 전까지 임시 비활성화) --- %>
+  <% if false %>
+    <div class="form-group">
+      <label>SNS 검증 기준 (기준 미달 시 자동 탈락)</label>
+      <div class="form-check">
+        <%= form.check_box :instagram_check, class: 'form-check-input' %>
+        <%= form.label :instagram_check, "인스타그램 팔로워", class: 'form-check-label' %>
+        <%= form.number_field :instagram_followers_threshold, value: form.object.instagram_followers_threshold || 0, class: 'form-control form-control-sm d-inline-block w-auto ml-2' %> 명 이상
+      </div>
+      <div class="form-check">
+        <%= form.check_box :threads_check, class: 'form-check-input' %>
+        <%= form.label :threads_check, "Threads 팔로워", class: 'form-check-label' %>
+        <%= form.number_field :threads_followers_threshold, value: form.object.threads_followers_threshold || 0, class: 'form-control form-control-sm d-inline-block w-auto ml-2' %> 명 이상
+      </div>
+      <div class="form-check">
+        <%= form.check_box :naver_blog_check, class: 'form-check-input' %>
+        <%= form.label :naver_blog_check, "네이버 블로그 일 방문자", class: 'form-check-label' %>
+        <%= form.number_field :naver_blog_followers_threshold, value: form.object.naver_blog_followers_threshold || 0, class: 'form-control form-control-sm d-inline-block w-auto ml-2' %> 명 이상
+      </div>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :selected_email_subject, "선정 이메일 제목" %>
+    <%= form.text_field :selected_email_subject, class: 'form-control' %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :selected_email_body, "선정 이메일 내용" %>
+    <%= form.rich_text_area :selected_email_body, class: 'form-control' %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :rejected_email_subject, "탈락 이메일 제목" %>
+    <%= form.text_field :rejected_email_subject, class: 'form-control' %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :rejected_email_body, "탈락 이메일 내용" %>
+    <%= form.rich_text_area :rejected_email_body, class: 'form-control' %>
+  </div>
+
+  <div class="form-group">
+    <div class="form-check">
+      <%= form.check_box :active, class: 'form-check-input' %>
+      <%= form.label :active, "활성 상태", class: 'form-check-label' %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit campaign.persisted? ? '캠페인 수정' : '캠페인 생성', 
+        class: 'btn btn-primary' %>
+    <%= link_to '취소', campaigns_path, class: 'btn btn-secondary' %>
+  </div>
+<% end %>

@@ -1,0 +1,124 @@
+<div class="campaign-automation-system" data-controller="campaign">
+  <!-- 헤더 -->
+  <header class="main-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="logo-section">
+          <div class="logo">🎯</div>
+          <h1>체험단 자동화 시스템</h1>
+        </div>
+      </div>
+      
+      <!-- 통계 섹션 -->
+      <div class="stats-container">
+        <div class="stat-box">
+          <div class="stat-label">오늘 신청자</div>
+          <div class="stat-value" data-stat="today-applicants"><%= @today_applicants || 0 %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">전체 선정률</div>
+          <div class="stat-value" data-stat="selection-rate"><%= @selection_rate || 0 %>%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">활성 캠페인</div>
+          <div class="stat-value" data-stat="active-campaigns"><%= @active_campaigns_count || 0 %>개</div>
+        </div>
+      </div>
+      
+      <!-- 발송자 설정 섹션 -->
+      <div class="sender-settings-container" style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef;">
+        <h3 style="margin: 0 0 15px 0; color: #495057; font-size: 16px; font-weight: 600;">📧 기본 발송자 설정</h3>
+        <%= form_with url: update_sender_settings_path, method: :patch, class: "sender-form", style: "display: flex; gap: 15px; align-items: end;" do |f| %>
+          <div style="flex: 1;">
+            <%= f.label :default_sender_email, "발송자 이메일", style: "display: block; margin-bottom: 5px; font-size: 14px; color: #6c757d;" %>
+            <%= f.email_field :default_sender_email, 
+                value: ENV['DEFAULT_SENDER_EMAIL'] || 'makefamilybrand@gmail.com',
+                placeholder: "makefamilybrand@gmail.com",
+                style: "width: 100%; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; font-size: 14px;" %>
+          </div>
+          <div style="flex: 1;">
+            <%= f.label :default_sender_password, "앱 비밀번호", style: "display: block; margin-bottom: 5px; font-size: 14px; color: #6c757d;" %>
+            <%= f.password_field :default_sender_password, 
+                value: ENV['DEFAULT_SENDER_PASSWORD'],
+                placeholder: "Gmail 앱 비밀번호",
+                style: "width: 100%; padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px; font-size: 14px;" %>
+          </div>
+          <div>
+            <%= f.submit "설정 저장", 
+                style: "padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;" %>
+          </div>
+        <% end %>
+        <p style="margin: 10px 0 0 0; font-size: 12px; color: #6c757d;">
+          💡 이 설정은 새로운 캠페인 생성 시 기본값으로 사용됩니다.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨텐츠 -->
+  <main class="main-content">
+    <div class="campaign-grid">
+      <% @campaigns.each do |campaign| %>
+        <div class="campaign-card" data-campaign-id="<%= campaign.id %>">
+          <div class="campaign-header">
+            <span class="campaign-icon">📋</span>
+            <h3 class="campaign-title"><%= campaign.name %></h3>
+          </div>
+          
+          <div class="campaign-stats">
+            <div class="campaign-stat">
+              <div class="campaign-stat-label">신청자</div>
+              <div class="campaign-stat-value"><%= campaign.applicants_count %>명</div>
+            </div>
+            <div class="campaign-stat">
+              <div class="campaign-stat-label">선정률</div>
+              <div class="campaign-stat-value"><%= campaign.selection_rate %>%</div>
+            </div>
+          </div>
+          
+          <div class="campaign-status">
+            <span class="status-indicator <%= 'paused' unless campaign.active? %>"></span>
+            <span class="status-text"><%= campaign.active? ? '진행중' : '일시정지' %></span>
+          </div>
+          
+          <div class="campaign-actions">
+            <%= link_to '수정', edit_campaign_path(campaign), 
+                class: 'btn btn-primary', 
+                data: { turbo_frame: "_top" } %>
+            <%= link_to '상세', campaign_path(campaign), 
+                class: 'btn btn-secondary' %>
+            <%= link_to '삭제', 
+                campaign_path(campaign), 
+                class: 'btn btn-danger',
+                data: { 
+                  turbo_method: :delete,
+                  turbo_confirm: "정말로 '#{campaign.name}' 캠페인을 삭제하시겠습니까? 모든 지원자 데이터도 함께 삭제됩니다."
+                } %>
+            <% if campaign.active? %>
+              <%= link_to '⏸️ 일시정지', toggle_active_campaign_path(campaign), 
+                  method: :patch,
+                  class: 'btn btn-secondary',
+                  data: { 
+                    turbo_method: :patch,
+                    turbo_confirm: "\"#{campaign.name}\" 캠페인을 일시정지 하시겠습니까?"
+                  } %>
+            <% else %>
+              <%= link_to '▶️ 재개', toggle_active_campaign_path(campaign), 
+                  method: :patch,
+                  class: 'btn btn-secondary',
+                  data: { 
+                    turbo_method: :patch,
+                    turbo_confirm: "\"#{campaign.name}\" 캠페인을 재개하시겠습니까?"
+                  } %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </main>
+
+  <!-- FAB 버튼 -->
+  <%= link_to new_campaign_path, class: 'fab' do %>
+    +
+  <% end %>
+</div>

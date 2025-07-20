@@ -1,0 +1,191 @@
+<div class="campaign-automation-system">
+  <div class="main-content">
+    <!-- 캠페인 상세 정보 -->
+    <div class="campaign-card" style="max-width: 1200px; margin: 0 auto;">
+      <div class="campaign-header">
+        <span class="campaign-icon">📊</span>
+        <h3 class="campaign-title"><%= @campaign.name %></h3>
+        <span class="status-indicator <%= 'paused' unless @campaign.active? %>"></span>
+        <span class="status-text"><%= @campaign.active? ? '진행중' : '일시정지' %></span>
+            </div>
+      
+      <!-- 통계 정보 -->
+      <div class="stats-container" style="margin-bottom: 30px;">
+        <div class="stat-box">
+          <div class="stat-label">총 지원자</div>
+          <div class="stat-value"><%= @stats[:total_applicants] %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">선정자</div>
+          <div class="stat-value"><%= @stats[:selected_count] %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">검증 완료</div>
+          <div class="stat-value"><%= @stats[:verified_count] %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">검증 대기</div>
+          <div class="stat-value"><%= @stats[:pending_count] %>명</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">선정률</div>
+          <div class="stat-value"><%= @stats[:selection_rate] %>%</div>
+        </div>
+      </div>
+
+      <!-- 캠페인 설정 -->
+      <div style="margin-bottom: 30px;">
+        <h4 style="margin-bottom: 15px; color: #2d3748; font-weight: 600;">검증 기준</h4>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <%# --- 자동 검증 기능 활성화 시 아래 주석 해제 --- %>
+          <%# if @campaign.naver_blog_check? %>
+          <%#   <span style="padding: 4px 8px; background: #e6f3ff; color: #1e40af; border-radius: 4px; font-size: 12px;">네이버 블로그</span> %>
+          <%# end %>
+          <%# if @campaign.instagram_check? %>
+          <%#   <span style="padding: 4px 8px; background: #fce7f3; color: #be185d; border-radius: 4px; font-size: 12px;">인스타그램</span> %>
+          <%# end %>
+          <%# if @campaign.threads_check? %>
+          <%#   <span style="padding: 4px 8px; background: #ede9fe; color: #7c3aed; border-radius: 4px; font-size: 12px;">스레드</span> %>
+          <%# end %>
+          <span style="padding: 4px 8px; background: #f3f4f6; color: #4b5563; border-radius: 4px; font-size: 12px;">수동 (구글 시트)</span>
+        </div>
+    </div>
+
+      <!-- 지원자 목록 -->
+              <div>
+        <h4 style="margin-bottom: 15px; color: #2d3748; font-weight: 600;">최근 지원자 목록</h4>
+        
+        <% if @applicants.any? %>
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: #f8f9fa; border-bottom: 1px solid #e2e8f0;">
+                  <th style="padding: 12px; text-align: left; font-weight: 600; color: #4a5568;">이름</th>
+                  <th style="padding: 12px; text-align: left; font-weight: 600; color: #4a5568;">이메일</th>
+                  <th style="padding: 12px; text-align: center; font-weight: 600; color: #4a5568;">상태</th>
+                  <th style="padding: 12px; text-align: center; font-weight: 600; color: #4a5568;">검증 결과</th>
+                  <th style="padding: 12px; text-align: center; font-weight: 600; color: #4a5568;">이메일</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @applicants.each do |applicant| %>
+                  <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 12px; font-weight: 500;"><%= applicant.name %></td>
+                    <td style="padding: 12px; color: #6b7280;"><%= applicant.email %></td>
+                    <td style="padding: 12px; text-align: center;">
+                      <% if applicant.selected? %>
+                        <span style="display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #065f46; background-color: #d1fae5; border-radius: 4px;">
+                          검증 완료 (선정)
+                        </span>
+                      <% elsif applicant.rejected? %>
+                        <span style="display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #991b1b; background-color: #fee2e2; border-radius: 4px;">
+                          검증 완료 (미선정)
+                        </span>
+                      <% else %>
+                        <span style="display: inline-flex; align-items: center; padding: 2px 8px; font-size: 12px; font-weight: 600; color: #92400e; background-color: #fef3c7; border-radius: 4px;">
+                          검증 대기
+                        </span>
+                      <% end %>
+                    </td>
+                    <td style="padding: 12px; text-align: center; font-size: 14px;">
+                      <% if applicant.validation_result.present? %>
+                        <% summary = applicant.verification_summary %>
+                        <span style="color: #6b7280; font-size: 12px;">
+                          <%= summary ? summary.truncate(50) : '검증 완료' %>
+                        </span>
+                      <% else %>
+                        <span style="color: #6b7280; font-size: 12px;">-</span>
+                      <% end %>
+                    </td>
+                    <td style="padding: 12px; text-align: center;">
+                      <% if applicant.email_sent_at.present? %>
+                        <span style="color: #10b981; font-size: 12px;">
+                          발송완료<br>
+                          <%= applicant.email_sent_at.strftime('%m/%d %H:%M') %>
+                        </span>
+                      <% else %>
+                        <span style="color: #9ca3af; font-size: 12px;">미발송</span>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+              </div>
+              
+          <% if @applicants.length >= 50 %>
+            <p style="text-align: center; margin-top: 20px; color: #6b7280; font-size: 14px;">
+              최근 50명만 표시됩니다.
+            </p>
+                <% end %>
+                <% else %>
+          <div style="text-align: center; padding: 40px 20px; color: #6b7280;">
+            <p>아직 지원자가 없습니다.</p>
+          </div>
+        <% end %>
+        </div>
+
+      <!-- 액션 버튼 -->
+      <div class="campaign-detail-header">
+        <div class="campaign-detail-info">
+          <%= link_to '수정', edit_campaign_path(@campaign), class: 'btn btn-primary' %>
+          <%= link_to '목록으로', campaigns_path, class: 'btn btn-secondary' %>
+          <% if @campaign.active? %>
+            <%= link_to '⏸️ 일시정지', toggle_active_campaign_path(@campaign), 
+                class: 'btn btn-secondary',
+                data: { turbo_method: :patch, turbo_confirm: "정말 이 캠페인을 일시정지하시겠습니까?" } %>
+          <% else %>
+            <%= link_to '▶️ 재개', toggle_active_campaign_path(@campaign), 
+                class: 'btn btn-secondary',
+                data: { turbo_method: :patch, turbo_confirm: "정말 이 캠페인을 재개하시겠습니까?" } %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- 빠른 실행 Card -->
+      <div class="detail-card">
+        <div class="detail-card-header">
+          <h4 class="detail-card-title">빠른 실행</h4>
+        </div>
+        <div class="detail-card-content">
+          <div class="quick-actions">
+            <%= link_to '새로고침', refresh_campaign_path(@campaign), 
+                class: 'btn btn-secondary',
+                data: { turbo_method: :post, turbo_confirm: "모든 지원자 정보를 다시 동기화하고 재검증하시겠습니까? 시간이 다소 걸릴 수 있습니다." } %>
+            
+            <% if @campaign.sender_email.present? %>
+              <!-- 지원자 선택 테스트 이메일 -->
+              <div style="display: flex; gap: 10px; align-items: end;">
+                <%= form_with url: test_email_campaign_path(@campaign), method: :post, style: "display: flex; gap: 10px; align-items: end;" do |f| %>
+                  <div style="display: flex; flex-direction: column;">
+                    <%= f.label :applicant_id, "테스트 대상자", style: "font-size: 12px; color: #6b7280; margin-bottom: 4px;" %>
+                    <%= f.select :applicant_id, 
+                        options_from_collection_for_select(
+                          @campaign.applicants.where.not(verified_at: nil).order(:name), 
+                          :id, 
+                          ->(applicant) { "#{applicant.name} (#{applicant.status == 'selected' ? '선정' : '미선정'})" }
+                        ),
+                        { prompt: "지원자 선택" },
+                        { 
+                          class: 'form-select',
+                          style: "padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 14px; min-width: 180px;"
+                        } %>
+                  </div>
+                  <%= f.submit '테스트 이메일 발송', 
+                      class: 'btn btn-warning',
+                      style: "padding: 6px 12px; font-size: 14px;",
+                      data: { turbo_confirm: "선택한 지원자에게 테스트 이메일을 발송하시겠습니까?" } %>
+                <% end %>
+              </div>
+            <% else %>
+              <%= link_to '이메일 테스트', "#",
+                  class: 'btn btn-warning disabled',
+                  title: "발송자 이메일을 먼저 설정하세요",
+                  onclick: "return false;" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

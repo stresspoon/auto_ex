@@ -1,0 +1,151 @@
+ko:
+  # 기본 Rails 번역
+  date:
+    formats:
+      default: "%Y-%m-%d"
+      short: "%m/%d"
+      long: "%Y년 %m월 %d일"
+  
+  time:
+    formats:
+      default: "%Y-%m-%d %H:%M:%S"
+      short: "%m/%d %H:%M"
+      long: "%Y년 %m월 %d일 %H시 %M분"
+  
+  # 액션 텍스트
+  actions:
+    create: "생성"
+    update: "수정"
+    destroy: "삭제"
+    show: "보기"
+    edit: "편집"
+    new: "새로 만들기"
+    back: "돌아가기"
+    save: "저장"
+    cancel: "취소"
+    confirm: "확인"
+    search: "검색"
+    submit: "제출"
+    
+  # 애플리케이션 텍스트
+  app:
+    title: "인플루언서 선별기"
+    subtitle: "캠페인 지원자 관리 시스템"
+    
+  # 캠페인 관련
+  campaigns:
+    title: "캠페인 관리"
+    new: "새 캠페인 만들기"
+    edit: "캠페인 수정"
+    show: "캠페인 상세"
+    list: "캠페인 목록"
+    create: "캠페인 생성"
+    update: "캠페인 수정"
+    delete: "캠페인 삭제"
+    delete_confirm: "정말 삭제하시겠습니까?"
+    
+    # 필드명
+    name: "캠페인명"
+    description: "설명"
+    sheet_url: "구글 시트 URL"
+    selection_email_template: "선정 이메일 템플릿"
+    rejection_email_template: "탈락 이메일 템플릿"
+    is_active: "활성 상태"
+    created_at: "생성일"
+    updated_at: "수정일"
+    
+    # 상태
+    status:
+      active: "활성"
+      inactive: "비활성"
+      
+    # 통계
+    stats:
+      total_applicants: "총 지원자"
+      selected_count: "선정자"
+      rejected_count: "탈락자"
+      pending_count: "대기자"
+      selection_rate: "선정률"
+      
+    # 메시지
+    messages:
+      created: "캠페인이 생성되었습니다."
+      updated: "캠페인이 수정되었습니다."
+      deleted: "캠페인이 삭제되었습니다."
+      activated: "캠페인이 활성화되었습니다."
+      deactivated: "캠페인이 비활성화되었습니다."
+      not_found: "캠페인을 찾을 수 없습니다."
+      
+  # 지원자 관련
+  applicants:
+    title: "지원자 관리"
+    name: "이름"
+    email: "이메일"
+    instagram_url: "인스타그램 URL"
+    youtube_url: "유튜브 URL"
+    status: "상태"
+    result: "결과"
+    notes: "메모"
+    created_at: "지원일"
+    
+    # 상태
+    statuses:
+      pending: "대기"
+      selected: "선정"
+      rejected: "탈락"
+      
+  # 이메일 템플릿
+  email_templates:
+    variables:
+      title: "사용 가능한 변수"
+      name: "지원자 이름"
+      email: "지원자 이메일"
+      campaign: "캠페인명"
+      result: "선정 결과"
+    preview:
+      title: "미리보기"
+      show: "미리보기 보기"
+      hide: "미리보기 숨기기"
+      
+  # 폼 검증
+  errors:
+    format: "%{attribute}에 오류가 있습니다"
+    messages:
+      blank: "을(를) 입력해주세요"
+      invalid: "이(가) 유효하지 않습니다"
+      too_short: "이(가) 너무 짧습니다"
+      too_long: "이(가) 너무 깁니다"
+      
+  # 일반 메시지
+  messages:
+    success: "성공적으로 처리되었습니다."
+    error: "오류가 발생했습니다."
+    no_data: "데이터가 없습니다."
+    loading: "로딩 중..."
+    
+  # 네비게이션
+  navigation:
+    home: "홈"
+    campaigns: "캠페인"
+    applicants: "지원자"
+    settings: "설정"
+    
+  # 버튼 및 링크
+  buttons:
+    view_details: "상세 보기"
+    manage_applicants: "지원자 관리"
+    toggle_status: "상태 변경"
+    sync_sheet: "시트 동기화"
+    send_emails: "이메일 발송"
+    
+  # 테이블 헤더
+  table:
+    actions: "작업"
+    no_records: "등록된 데이터가 없습니다."
+    
+  # 페이지네이션
+  pagination:
+    previous: "이전"
+    next: "다음"
+    first: "처음"
+    last: "마지막"
