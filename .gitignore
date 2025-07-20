@@ -36,3 +36,34 @@
 
 # Ignore Google service account credentials
 /config/credentials/google_service_account.json
+
+# Ignore additional development files
+*.log
+dump.rdb
+*.sqlite3
+*.sqlite3-*
+
+# Ignore Node modules if any
+node_modules/
+
+# Ignore OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore coverage reports
+coverage/
+
+# Ignore additional temporary files
+/tmp/cache/
+/tmp/development_cache/

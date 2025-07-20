@@ -34,7 +34,12 @@
       "Bash(/Users/designers/.local/share/mise/installs/ruby/3.4.5/bin/ruby --version)",
       "Bash(export:*)",
       "Bash(cp:*)",
-      "Bash(bundle exec rails:*)"
+      "Bash(bundle exec rails:*)",
+      "Bash(git commit:*)",
+      "Bash(git add:*)",
+      "Bash(find:*)",
+      "Bash(git rm:*)",
+      "Bash(true)"
     ],
     "deny": []
   }
