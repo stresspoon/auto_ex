@@ -67,3 +67,6 @@ coverage/
 # Ignore additional temporary files
 /tmp/cache/
 /tmp/development_cache/
+
+# Temporarily ignore GitHub workflows (권한 문제로 임시 제외)
+# .github/workflows/
